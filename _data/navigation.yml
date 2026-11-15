@@ -271,6 +271,14 @@ Python-Numpy:
         url: "/posts/Python-numpy-19/"
       - title: "제 20강 - 파일 입출력"
         url: "/posts/Python-numpy-20/"
+  - title:
+    children:
+      - title: "제 21강 - 통계"
+        url: "/posts/Python-numpy-21/"
+      - title: "제 22강 - 구조화 배열"
+        url: "/posts/Python-numpy-22/"
+      - title: "제 23강 - 아인슈타인 합"
+        url: "/posts/Python-numpy-23/"
        
 Python-Tkinter:
   - title: "Tkinter 강좌 목록"
@@ -845,6 +853,8 @@ Theory-AI:
         url: "/posts/AI-14/"
       - title: "앙상블 학습(Ensemble Learning)"
         url: "/posts/AI-15/"
+      - title: "하이퍼파라미터 최적화(Hyperparameter Optimization)"
+        url: "/posts/AI-16/"
 
 Theory-ComputerVision:
   - title: "컴퓨터 비전 이론 목록"
@@ -921,6 +931,12 @@ Theory-RecSys:
         url: "/posts/RecSys-4/"
       - title: "암시적 피드백(Implicit Feedback)"
         url: "/posts/RecSys-5/"
+      - title: "추천 시스템의 평가(Evaluation)"
+        url: "/posts/RecSys-6/"
+      - title: "신경망 기반 추천(Neural Recommendation)"
+        url: "/posts/RecSys-7/"
+      - title: "투 타워 모델과 후보 생성(Two-Tower Model & Candidate Generation)"
+        url: "/posts/RecSys-8/"
 
 Exercise-C#:
   - title: "C# 예제 목록"
