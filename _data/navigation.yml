@@ -937,6 +937,14 @@ Theory-RecSys:
         url: "/posts/RecSys-7/"
       - title: "투 타워 모델과 후보 생성(Two-Tower Model & Candidate Generation)"
         url: "/posts/RecSys-8/"
+      - title: "순차 추천(Sequential Recommendation)"
+        url: "/posts/RecSys-9/"
+      - title: "탐색과 활용(Exploration & Exploitation)"
+        url: "/posts/RecSys-10/"
+  - title:
+    children:
+      - title: "대규모 언어 모델과 추천(LLM-based Recommendation)"
+        url: "/posts/RecSys-11/"
 
 Exercise-C#:
   - title: "C# 예제 목록"
