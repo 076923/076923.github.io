@@ -917,6 +917,14 @@ Theory-NLP:
         url: "/posts/NLP-9/"
       - title: "효율적인 미세 조정과 추론(Efficient Fine-tuning & Inference)"
         url: "/posts/NLP-10/"
+  - title:
+    children:
+      - title: "자연어 처리의 평가(Evaluation)"
+        url: "/posts/NLP-11/"
+      - title: "에이전트와 도구 사용(LLM Agent & Tool Use)"
+        url: "/posts/NLP-12/"
+      - title: "멀티모달 언어 모델(Multimodal Language Model)"
+        url: "/posts/NLP-13/"
 
 Theory-RecSys:
   - title: "추천 시스템 이론 목록"
