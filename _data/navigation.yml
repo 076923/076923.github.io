@@ -1001,4 +1001,12 @@ Etc-MySQL:
         url: "/posts/mysql-7/"
       - title: "제 8강 - 조건절"
         url: "/posts/mysql-8/"
+      - title: "제 9강 - 집계 함수"
+        url: "/posts/mysql-9/"
+      - title: "제 10강 - 그룹화"
+        url: "/posts/mysql-10/"
+      - title: "제 11강 - 조인"
+        url: "/posts/mysql-11/"
+      - title: "제 12강 - 서브쿼리"
+        url: "/posts/mysql-12/"
       
