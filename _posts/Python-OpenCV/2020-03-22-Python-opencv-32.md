@@ -94,7 +94,7 @@ _not = cv2.bitwise_not(gray)
 
 **연산 이미지1**과 **연산 이미지2**의 값을 비트 단위로 파악하며, 해당 비트에 대해 `XOR` 연산을 진행합니다.
 
-`논리합 함수`는 두 이미지의 요소별 논리합을 계산합니다.
+`부정 함수`는 이미지의 요소별 부정을 계산합니다.
 
 **연산 이미지1**의 값을 비트 단위로 파악하며, 해당 비트에 대해 `NOT` 연산을 진행합니다.
 
@@ -119,8 +119,6 @@ _not = cv2.bitwise_not(gray)
 src = np.concatenate((np.zeros_like(gray), gray, binary, np.zeros_like(gray)), axis = 1)
 dst = np.concatenate((_and, _or, _xor, _not), axis = 1)
 dst = np.concatenate((src, dst), axis = 0)
-
-dst = np.concatenate((src, number, dst), axis = 0)
 
 {% endhighlight %}
 

@@ -55,9 +55,9 @@ dst = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
 
 {% endhighlight %}
 
-`색상 공간 변환 함수(cv2.cvtcolor)`로 이미지의 색상 공간을 변경할 수 있습니다.
+`색상 공간 변환 함수(cv2.cvtColor)`로 이미지의 색상 공간을 변경할 수 있습니다.
 
-`dst = cv2.cvtcolor(src, code, dstCn)`는 `입력 이미지(src)`, `색상 변환 코드(code)`, `출력 채널(dstCn)`으로 `출력 이미지(dst)`을 생성합니다.
+`dst = cv2.cvtColor(src, code, dstCn)`는 `입력 이미지(src)`, `색상 변환 코드(code)`, `출력 채널(dstCn)`으로 `출력 이미지(dst)`을 생성합니다.
 
 `색상 변환 코드`는 `원본 이미지 색상 공간`**2**`결과 이미지 색상 공간`을 의미합니다.
 
@@ -67,6 +67,7 @@ dst = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
 
 - Tip : `BGR`은 `RGB` 색상 채널을 의미합니다. (Byte 역순)
 - Tip : 출력 채널은 기본값을 사용하여 자동으로 채널의 수를 결정하게 합니다.
+- Tip : OpenCV 5.x에서는 구현 방식을 지정하는 `알고리즘 힌트(hint)` 매개변수가 추가되었으며, `cv2.ALGO_HINT_DEFAULT`, `cv2.ALGO_HINT_ACCURATE`, `cv2.ALGO_HINT_APPROX`를 사용할 수 있습니다.
 
 <br>
 <br>

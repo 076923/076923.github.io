@@ -75,7 +75,7 @@ ORB 알고리즘은 **SIFT(Scale-Invariant Feature Trasnform) 알고리즘**과 
 
 - Tip : `회전 불변성`이란 이미지가 회전돼 있어도 기술자는 회전 전과 같은 값으로 계산됩니다. 회전 불변성을 갖고 있지 않다면 회전된 이미지에서 피처는 서로 다른 의미(값)를 지니게 됩니다.
 
-- Tip : OpenCV 4 부터는 `SIFT` 알고리즘과 `SURF` 알고리즘을 지원하지 않습니다.
+- Tip : OpenCV 5.1에서 `SIFT` 알고리즘은 기본 패키지의 `cv2.SIFT_create`로 사용할 수 있습니다. `SURF` 알고리즘은 특허 문제로 제외되어 `opencv-contrib-python` 패키지에서도 사용할 수 없습니다.
 
 <br>
 <br>
@@ -134,7 +134,7 @@ target = cv2.imread("apple.jpg", cv2.IMREAD_GRAYSCALE)
 
 `원본 이미지(src)`와 `타겟 이미지(target)`을 선언합니다.
 
-ORB 알고리즘은 `그레이스케일` 이미지를 사용하므로, 원본 이미지와 타겟 이미지 둘 다 `cv2.IMREAD_GRAYSCALE`를 적용합니다.
+ORB 알고리즘은 `그레이스케일` 이미지를 사용하므로, 원본 이미지는 `그레이스케일(gray)`로 변환하고 타겟 이미지는 `cv2.IMREAD_GRAYSCALE`를 적용합니다.
 
 <br>
 
@@ -178,9 +178,9 @@ orb = cv2.ORB_create(
 
 `점수 방식`은 피처의 순위를 매기는 데 사용되며, `해리스 코너(cv2.ORB_HARRIS_SCORE)` 방식과 `FAST(cv2.ORB_FAST_SCORE)` 방식을 사용할 수 있습니다. 
 
-`패치 크기`는 방향성을 갖는 BFIEF 기술자가 사용하는 개별 피처의 패치 크기입니다.
+`패치 크기`는 방향성을 갖는 BRIEF 기술자가 사용하는 개별 피처의 패치 크기입니다.
 
-패치 크기는 엣지 임곗값 매개변수와 상호작용하므로 패치 크기의 값을 변경한다면 엣지 임곗값이 패치 크기의 값보다 커야 합니다.
+패치 크기는 엣지 임곗값 매개변수와 상호작용하므로 패치 크기의 값을 변경한다면 엣지 임곗값도 패치 크기와 비슷한 값으로 설정합니다.
 
 `FAST 임곗값`은 FAST 검출기에서 사용되는 임곗값을 의미합니다.
 
@@ -227,7 +227,7 @@ bf = cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True)
 
 그러므로, `전수 조사 매칭 클래스(cv2.BFMatcher)`로 **전수 조사 매칭**을 사용합니다.
 
-`orb.detectAndCompute(거리 측정법, 교차 검사)`을 의미합니다.
+`cv2.BFMatcher(거리 측정법, 교차 검사)`을 의미합니다.
 
 `거리 측정법`은 **질의 기술자(Query Descriptors)**와 **훈련 기술자(Train Descriptors)**를 비교할 때 사용되는 거리 계산 측정법을 지정합니다. 
 
@@ -248,15 +248,15 @@ matches = sorted(matches, key=lambda x: x.distance)
 
 {% endhighlight %}
 
-`매치 함수(orb.match)`로 최적의 매칭을 검출합니다.
+`매치 함수(bf.match)`로 최적의 매칭을 검출합니다.
 
-`bf.detectAndCompute(기술자1, 기술자2)`을 의미합니다.
+`bf.match(기술자1, 기술자2)`을 의미합니다.
 
 **질의 기술자(queryDescriptors)**와 **훈련 기술자(trainDescriptors)**를 사용해 최적의 매칭을 찾습니다.
 
 기술자 공간에서 작동하는 마스크(mask)의 행은 질의 기술자의 행과 대응하며, 열은 내부 사전 이미지(훈련 기술자)와 대응합니다.
 
-반환값으로 `DMatch(Dictionary Match)` 객체를 반환하며, 4개의 멤버를 갖고 있습니다.
+반환값으로 `DMatch` 객체를 반환하며, 4개의 멤버를 갖고 있습니다.
 
 DMatch 객체는 `질의 색인(queryIdx)`, `훈련 색인(trainIdx)`, `이미지 색인(imgIdx)`, `거리(distance)`로 구성돼 있습니다.
 
@@ -264,7 +264,7 @@ DMatch 객체는 `질의 색인(queryIdx)`, `훈련 색인(trainIdx)`, `이미�
 
 `이미지 색인`은 이미지와 사전 사이에서 매칭된 경우 훈련에 사용된 이미지를 구별하는 색인값을 의미합니다.
 
-`거리`는 각 특징점 간 유클리드 거리 또는 매칭의 품질을 의미합니다. **거리 값이 낮을수록 매칭이 정확합니다.**
+`거리`는 기술자 간 거리를 의미하며, 이 예제에서는 `cv2.NORM_HAMMING`을 사용했으므로 해밍 거리입니다. **거리 값이 낮을수록 매칭이 정확합니다.**
 
 그러므로, 정렬 함수(sorted)로 거리 값이 낮은 순으로 정렬합니다.
 

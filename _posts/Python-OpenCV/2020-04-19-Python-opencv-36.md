@@ -85,13 +85,9 @@ binary = cv2.adaptiveThreshold(gray, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH
 
 <br>
 
-플래그는 두 종류이지만, 연산 방법은 세 가지가 있습니다.
+적응형 이진화 플래그는 `평균 가중치`와 `가우시안 가중치` 두 가지만 사용할 수 있습니다.
 
-`평균 가중치`, `가우시안 가중치`, `혼합`이 있습니다.
-
-혼합은 `평균 가중치`와 `가우시안 가중치`를 `OR` 연산해 사용할 수 있습니다.
-
-- Tip : `cv2.ADAPTIVE_THRESH_MEAN_C | cv2.ADAPTIVE_THRESH_GAUSSIAN_C`의 형태로 사용합니다.
+- Tip : `cv2.ADAPTIVE_THRESH_MEAN_C`는 0, `cv2.ADAPTIVE_THRESH_GAUSSIAN_C`는 1이므로 `cv2.ADAPTIVE_THRESH_MEAN_C | cv2.ADAPTIVE_THRESH_GAUSSIAN_C`는 `cv2.ADAPTIVE_THRESH_GAUSSIAN_C`와 같은 결과가 됩니다.
 
 <br>
 

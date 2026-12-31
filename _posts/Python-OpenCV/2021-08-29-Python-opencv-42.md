@@ -68,7 +68,7 @@ K-평균 군집화 알고리즘은 `[N, 3]`의 차원과 `float32`의 데이터 
 
 종료 기준은 알고리즘의 **반복 횟수**가 10 회가 되거나, **정확도**가 0.001 이하일 때 종료됩니다.
 
-> [종료 기준 함수 자세히 알아보기](https://076923.github.io/docs/TermCriteria)
+> [종료 기준 함수 자세히 알아보기](https://docs.opencv.org/5.1.0/d9/d5d/classcv_1_1TermCriteria.html)
 
 <br>
 
@@ -84,7 +84,7 @@ retval, bestLabels, centers = cv2.kmeans(data, 5, None, criteria, 10, cv2.KMEANS
 
 `종료 기준(criteria)`은 군집화의 반복 작업의 조건을 설정하며, `시도(attempts)`는 초기에 다른 라벨을 사용해 반복 실행할 횟수를 설정합니다.
 
-`플래그(flags)`는 초기 중심값 위치에 대한 설정을 진행하며, `결괏값(retval)`은 이미지의 압축률을 반환합니다.
+`플래그(flags)`는 초기 중심값 위치에 대한 설정을 진행하며, `결괏값(retval)`은 각 데이터와 할당된 중심점 사이의 거리 제곱을 모두 더한 `밀집도(compactness)`를 반환합니다.
 
 <br>
 
@@ -95,13 +95,13 @@ dst = centers[bestLabels].reshape(src.shape)
 
 {% endhighlight %}
 
-`중심값(centers)`은 **flaot32** 형식이므로, **uint8** 형식으로 변환해 Python OpenCV에서 주로 사용하는 형식으로 변경합니다. 
+`중심값(centers)`은 **float32** 형식이므로, **uint8** 형식으로 변환해 Python OpenCV에서 주로 사용하는 형식으로 변경합니다. 
 
-`중심값(centers)`은 **(2, 3)**의 차원을 가지며, `라벨(bestLabels)`은 **(Width * Height, 1)**의 차원을 갖습니다.
+`중심값(centers)`은 **(5, 3)**의 차원을 가지며, `라벨(bestLabels)`은 **(Width * Height, 1)**의 차원을 갖습니다.
 
 `중심값(centers)`에 할당된 값이 `라벨(bestLabels)`에 매핑할 경우, 시각화를 진행할 수 있습니다.
 
-Numpy의 브로드캐스팅을 적용해 `centers[bestLabels]`를 진행합니다. 이때 차원은 **(Width * Height, 3)**으로 변경됩니다.
+Numpy의 브로드캐스팅을 적용해 `centers[bestLabels]`를 진행합니다. 이때 차원은 **(Width * Height, 1, 3)**으로 변경됩니다.
 
 입력 이미지와 동일한 차원으로 다시 변경하면 출력 이미지를 확인할 수 있습니다.
 

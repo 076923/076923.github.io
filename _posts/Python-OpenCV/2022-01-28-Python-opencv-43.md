@@ -41,6 +41,19 @@ K-최근접 이웃 알고리즘은 동점이라도 **거리가 더 가까이에 
 <br>
 <br>
 
+## 패키지 설치
+
+K-최근접 이웃 알고리즘은 `cv2.ml` 모듈을 사용합니다.
+
+OpenCV 5.1의 기본 패키지인 `opencv-python`에는 `cv2.ml` 모듈이 포함되어 있지 않으므로, `opencv-contrib-python` 패키지를 설치합니다.
+
+명령 프롬프트나 터미널에서 `python -m pip install opencv-contrib-python` 명령어로 설치할 수 있습니다.
+
+- Tip : `opencv-python`과 `opencv-contrib-python`은 같은 `cv2` 모듈을 설치하므로 **하나만 설치합니다.** `opencv-python`이 설치되어 있다면 `python -m pip uninstall opencv-python`으로 제거한 다음 설치합니다.
+
+<br>
+<br>
+
 ## 메인 코드
 
 {% highlight Python %}
@@ -92,7 +105,7 @@ print(np.count_nonzero(matches) / count * 100)
 
 for idx, result in enumerate(results):
     print("Index : {}".format(idx))
-    print("예측값 : {}".format(label_dict[int(result)]))
+    print("예측값 : {}".format(label_dict[int(result[0])]))
     print("실제값 : {}".format(label_dict[test_y[idx]]))
     cv2.imshow("images", test_x[idx].reshape(28, 28, 1))
     cv2.waitKey()
@@ -211,12 +224,11 @@ retval = knn.train(train_x.astype(np.float32), cv2.ml.ROW_SAMPLE, train_y.astype
 
 `retval = knn.train(samples, layout, responses)`은 `훈련 데이터(samples)`에서 어떠한 `배치 형태(layout)`로 구성되어 있는지 확인해 `라벨(responses)`과 매핑합니다.
 
-`훈련 데이터(samples)`는 **CV_32F(float)** 형식을 사용하며, `라벨(responses)`은 **CV_32F(flaot)** 형식 또는 **CV_32S(int)** 형식을 사용합니다.
+`훈련 데이터(samples)`는 **CV_32F(float)** 형식을 사용하며, `라벨(responses)`은 **CV_32F(float)** 형식 또는 **CV_32S(int)** 형식을 사용합니다.
 
 `배치 형태(layout)`는 두 가지의 플래그만 존재합니다.
 
-훈련 데이터의 데이터가 `행(ROW_SAMPLE)`으로 구성되어 있는지, `열(COL_SAMPLE)`로 구
-성되어 있는지 설정합니다.
+훈련 데이터의 데이터가 `행(ROW_SAMPLE)`으로 구성되어 있는지, `열(COL_SAMPLE)`로 구성되어 있는지 설정합니다.
 
 반환되는 `결과(retval)`는 학습이 정상적으로 진행되었으면 참 값을 반환하고, 학습에 실패했다면 거짓 값을 반환합니다. 
 
@@ -241,14 +253,13 @@ retval, results, neighborResponses, dist = knn.findNearest(
 
 `결괏값(results)`은 **(N, 1)**의 크기를 가지며 *(CV_32F)* 형식으로 반환됩니다.
 
-`이웃 응답값(neighborResponses)`과 `거리(dist)`는 예측 결과를 분석하기 위해 사용된 최근접 이웃의 클래스 정보와 `거리(L2-Norm)`를 반환합니다.
+`이웃 응답값(neighborResponses)`과 `거리(dist)`는 예측 결과를 분석하기 위해 사용된 최근접 이웃의 클래스 정보와 `거리(유클리드 거리의 제곱)`를 반환합니다.
 
 `이웃 응답값(neighborResponses)`과 `거리(dist)`는 **(N, k)** 크기를 가지며 **CV_32F** 형식으로 반환됩니다. 
 
 테스트 데이터는 간략하게 500개만 사용해 평가합니다.
 
-데이터 타입의 기본값을 **np.uint8**로 사용했으므로 예측 메서드의 테스트 데이터 형식
-을 **np.float32**로 변경합니다.
+데이터 타입의 기본값을 **np.uint8**로 사용했으므로 예측 메서드의 테스트 데이터 형식을 **np.float32**로 변경합니다.
 
 예측이 완료된 후 비교 연산을 진행할 때, `test_y`를 전치 행렬로 변경해야하므로, `test_y`에 `[:, None]` 구문을 추가합니다.
 
@@ -260,7 +271,7 @@ retval, results, neighborResponses, dist = knn.findNearest(
 
 for idx, result in enumerate(results):
     print("Index : {}".format(idx))
-    print("예측값 : {}".format(label_dict[int(result)]))
+    print("예측값 : {}".format(label_dict[int(result[0])]))
     print("실제값 : {}".format(label_dict[test_y[idx]]))
     cv2.imshow("images", test_x[idx].reshape(28, 28, 1))
     cv2.waitKey()

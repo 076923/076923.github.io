@@ -24,7 +24,7 @@ OpenCV는 계산 효율성과 실시간 처리에 중점을 두고 설계되었�
 
 물체 인식, 얼굴 인식, 제스처 인식을 비롯해 자율주행 자동차, OCR 판독기, 불량 검사기 등에 활용할 수 있습니다. 
 
-본 강좌는 `Python-OpenCV 4.5.1.48`에 맞추어져 있습니다.
+본 강좌는 `Python-OpenCV 5.1.0.95`에 맞추어져 있습니다.
 
 <br>
 <br>
@@ -42,6 +42,8 @@ opencv-contrib-python-headless
 
 `contrib`가 포함된 패키지는 **확장 모듈**이 포함된 패키지이며, 추가 모듈이 포함된 OpenCV를 설치합니다
 
+OpenCV 5부터 `머신 러닝 모듈(cv2.ml)`은 확장 모듈로 옮겨졌으므로, `cv2.ml`을 사용하려면 `opencv-contrib-python` 패키지를 설치해야 합니다.
+
 `headless`가 포함된 패키지는 GUI 라이브러리 종속성이 없어 **서버 환경(Docker, Cloud)**에서 사용할 수 있는 OpenCV를 설치합니다.
 
 특별한 경우가 아니라면, 일반적으로 `opencv-python` 패키지를 사용합니다.
@@ -49,6 +51,10 @@ opencv-contrib-python-headless
 `OpenCV`는 `pip`를 통하여 설치할 수 있습니다.
 
 명령 프롬프트나 터미널에서 `python -m pip install opencv-python` 명령어로 설치할 수 있습니다.
+
+본 강좌와 같은 버전을 설치하려면 `python -m pip install opencv-python==5.1.0.95` 명령어를 사용합니다.
+
+- Tip : 네 종류의 패키지는 모두 같은 `cv2` 모듈을 설치하므로 **하나만 설치합니다.** 다른 패키지로 바꿀 때는 기존 패키지를 제거한 다음 설치합니다.
 
 - `PIP로 패키지 설치하기` : [28강 바로가기][28강]
 
@@ -63,10 +69,10 @@ print(cv2.__version__)
 
 **결과**
 :    
-4.5.1<br>
+5.1.0<br>
 <br>
 
-정상적으로 설치가 완료되었다면 설치한 OpenCV의 버전인 `4.5.1`이 출력됩니다.
+정상적으로 설치가 완료되었다면 설치한 OpenCV의 버전인 `5.1.0`이 출력됩니다.
 
 <br>
 <br>

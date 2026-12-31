@@ -136,7 +136,7 @@ src = cv2.rectangle(src, (500, 200), (1000, 400), (255, 0, 0), 5, cv2.LINE_8)
 
 {% endhighlight %}
 
-`사각형 그리기 함수(cv2.rectangle)`로 입력 이미지에 원을 그릴 수 있습니다.
+`사각형 그리기 함수(cv2.rectangle)`로 입력 이미지에 사각형을 그릴 수 있습니다.
 
 `dst = cv2.rectangle(src, pt1, pt2, color, thickness, lineType, shift)`는 `입력 이미지(src)`에 `좌측 상단 모서리 좌표(pt1)`부터 `우측 하단 모서리 좌표(pt2)`로 구성된 특정 `색상(color)`과 `두께(thickness)`의 사각형을 그립니다. 추가로 `선형 타입(lineType)`, `비트 시프트(shift)`를 설정할 수 있습니다.
 
@@ -150,7 +150,7 @@ src = cv2.ellipse(src, (1200, 300), (100, 50), 0, 90, 180, (255, 255, 0), 2)
 
 {% endhighlight %}
 
-`호 그리기 함수(cv2.ellipse)`로 입력 이미지에 원을 그릴 수 있습니다.
+`호 그리기 함수(cv2.ellipse)`로 입력 이미지에 호를 그릴 수 있습니다.
 
 `dst = cv2.ellipse(src, center, axes, angle, startAngle, endAngle, color, thickness, lineType, shift)`는 `입력 이미지(src)`에 `중심점(center)`으로부터 `장축과 단축(axes)` 크기를 갖는 특정 `색상(color)`과 `두께(thickness)`의 호를 그립니다. 
 
@@ -181,7 +181,7 @@ src = cv2.polylines(src, [pts1], True, (0, 255, 255), 2)
 
 `내부가 채워지지 않은 다각형 그리기 함수(cv2.polylines)`로 입력 이미지에 다각형을 그릴 수 있습니다.
 
-`dst = cv2.ellipse(src, pts, isClosed, color, thickness, lineType, shift)`는 `입력 이미지(src)`에 `선들의 묶음(pts)` 이뤄진 N개의 내부가 채워지지 않은 다각형을 그립니다.  
+`dst = cv2.polylines(src, pts, isClosed, color, thickness, lineType, shift)`는 `입력 이미지(src)`에 `선들의 묶음(pts)` 이뤄진 N개의 내부가 채워지지 않은 다각형을 그립니다.  
 
 `닫힘 여부(isClosed)`를 설정해 처음 좌표와 마지막 좌표의 연결 여부를 설정하며, 설정한 `색상(color)`과 `두께(thickness)`의 다각형이 그려집니다.
 
@@ -199,9 +199,9 @@ src = cv2.fillPoly(src, [pts2], (255, 0, 255), cv2.LINE_AA)
 
 `내부가 채워진 다각형 그리기 함수(cv2.fillPoly)`로 입력 이미지에 다각형을 그릴 수 있습니다.
 
-`dst = cv2.ellipse(src, pts, color, thickness, lineType, shift, offset)`는 `입력 이미지(src)`에 `선들의 묶음(pts)` 이뤄진 N개의 내부가 채워지지 않은 다각형을 그립니다.  
+`dst = cv2.fillPoly(src, pts, color, lineType, shift, offset)`는 `입력 이미지(src)`에 `선들의 묶음(pts)` 이뤄진 N개의 내부가 채워진 다각형을 그립니다.  
 
-설정한 `색상(color)`과 `두께(thickness)`의 다각형이 그려집니다. 
+설정한 `색상(color)`의 다각형이 그려지며, 내부를 채우므로 `두께(thickness)` 매개변수는 없습니다. 
 
 추가로 `선형 타입(lineType)`, `비트 시프트(shift)`, `오프셋(offset)`을 설정할 수 있습니다.
 
@@ -219,15 +219,17 @@ src = cv2.putText(src, "YUNDAEHEE", (900, 600), cv2.FONT_HERSHEY_COMPLEX, 2, (25
 
 `문자 그리기 함수(cv2.putText)`로 입력 이미지에 문자를 그릴 수 있습니다.
 
-`dst = cv2.putText(src, text, org, fontFace, fontScale, color, thickness, lineType, bottomLeftOrigin)`는 `입력 이미지(src)`에 `문자열(text)`을 텍스트 박스의 `좌측 상단 모서리(org)`를 기준으로 문자가 그려집니다.
+`dst = cv2.putText(src, text, org, fontFace, fontScale, color, thickness, lineType, bottomLeftOrigin)`는 `입력 이미지(src)`에 `문자열(text)`을 텍스트 박스의 `좌측 하단 모서리(org)`를 기준으로 문자가 그려집니다.
 
-설정한 `글꼴(fontFace)`과 `글자 크기(fontScale)`, `색상(color)`과 `두께(thickness)`의 다각형이 그려집니다. 
+설정한 `글꼴(fontFace)`과 `글자 크기(fontScale)`, `색상(color)`과 `두께(thickness)`의 문자가 그려집니다. 
 
 추가로 `선형 타입(lineType)`, `기준 좌표(bottomLeftOrigin)`를 설정할 수 있습니다.
 
-기준 좌표는 텍스트 박스 좌측 상단 모서리가 아닌 **텍스트 박스 좌측 하단 모서리**를 사용할 경우 기준 좌표에 true를 지정합니다.
+기준 좌표에 True를 지정하면 이미지의 원점을 좌측 상단이 아닌 **좌측 하단**으로 간주하므로, 문자가 상하 반전되어 그려집니다.
 
 설정된 입력값으로 그려진 문자가 포함된 `출력 이미지(dst)`을 생성합니다.
+
+- Tip : OpenCV 5.x에서는 `글꼴 객체(cv2.FontFace)`로 트루타입 글꼴을 사용하는 `retval, dst = cv2.putText(src, text, org, color, fface, size, weight, flags, wrap)` 형식도 지원합니다. `글자 크기(size)`는 픽셀 단위이며, `retval`은 이어서 문자를 그릴 수 있는 좌표를 반환합니다.
 
 <br>
 <br>
@@ -254,7 +256,7 @@ src = cv2.putText(src, "YUNDAEHEE", (900, 600), cv2.FONT_HERSHEY_COMPLEX, 2, (25
 |     cv2.FONT_HERSHEY_DUPLEX     | 보통 크기의 산세리프 글꼴 | 정교함 |
 |     cv2.FONT_HERSHEY_COMPLEX    |  보통 크기의 세리프 글꼴  |    -   |
 |     cv2.FONT_HERSHEY_TRIPLEX    |  보통 크기의 세리프 글꼴  | 정교함 |
-|  cv2.FONT_HERSHEY_COMPLEX_SMALL |  작은 크기의 손글씨 글꼴  |    -   |
+|  cv2.FONT_HERSHEY_COMPLEX_SMALL |  작은 크기의 세리프 글꼴  |    -   |
 | cv2.FONT_HERSHEY_SCRIPT_SIMPLEX |  보통 크기의 손글씨 글꼴  |    -   |
 | cv2.FONT_HERSHEY_SCRIPT_COMPLEX |  보통 크기의 손글씨 글꼴  | 정교함 |
 |         cv2.FONT_ITALIC         |         기울임 꼴         |    -   |

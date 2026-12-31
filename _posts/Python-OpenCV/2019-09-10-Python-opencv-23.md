@@ -38,7 +38,7 @@ gray = cv2.cvtColor(src, cv2.COLOR_RGB2GRAY)
 corners = cv2.goodFeaturesToTrack(gray, 100, 0.01, 5, blockSize=3, useHarrisDetector=True, k=0.03)
 
 for i in corners:
-    cv2.circle(dst, tuple(i[0]), 3, (0, 0, 255), 2)
+    cv2.circle(dst, tuple(map(int, i[0])), 3, (0, 0, 255), 2)
 
 cv2.imshow("dst", dst)
 cv2.waitKey(0)
@@ -84,13 +84,15 @@ corners = cv2.goodFeaturesToTrack(gray, 100, 0.01, 5, blockSize=3, useHarrisDete
 {% highlight Python %}
 
 for i in corners:
-    cv2.circle(dst, tuple(i[0]), 3, (0, 0, 255), 2)
+    cv2.circle(dst, tuple(map(int, i[0])), 3, (0, 0, 255), 2)
 
 {% endhighlight %}
 
 `코너 검출` 함수를 통해 `corners`가 반환되며, 이 배열안에 코너들의 좌표가 저장돼 있습니다.
 
 반복문을 활용해 `dst`에 빨간색 원으로 지점을 표시합니다.
+
+코너 좌표는 `float32` 형식으로 반환되므로, `cv2.circle()`의 중심점으로 사용하려면 `int` 형식으로 변환해야 합니다.
 
 <br>
 <br>

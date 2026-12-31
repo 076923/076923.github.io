@@ -115,7 +115,7 @@ dst = np.concatenate((src, number, dst), axis = 0)
 <br>
 
 | src | src | src | src |
-| number1 | number1 | number2 | number2 |
+| number | number | number | number |
 | _max | _min | _abs | compare |
 
 <br>

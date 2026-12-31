@@ -83,9 +83,10 @@ ret, dst = cv2.threshold(gray, 100, 255, cv2.THRESH_BINARY)
 | cv2.THRESH_TRUNC      | dst = (src > thresh) ? thresh : src<br>(임곗값을 초과할 경우 thresh, 아닐 경우 변형 없음) |
 | cv2.THRESH_TOZERO     | dst = (src > thresh) ? src : 0<br>(임곗값을 초과할 경우 변형 없음, 아닐 경우 0)           |
 | cv2.THRESH_TOZERO_INV | dst = (src > thresh) ? 0 : src<br>(임곗값을 초과할 경우 0, 아닐 경우 변형 없음)           |
-| cv2.THRESH_MASK       | 검은색 이미지로 변경(마스크용)                                                            |
+| cv2.THRESH_MASK       | 임곗값 형식 부분만 추출하는 마스크 값(단독으로 사용하지 않음)                              |
 | cv2.THRESH_OTSU       | 오츠 알고리즘 적용(단일 채널 이미지에만 적용 가능)                                        |
 | cv2.THRESH_TRIANGLE   | 삼각형(Triangle) 알고리즘 적용(단일 채널 이미지에만 적용 가능)                            |
+| cv2.THRESH_DRYRUN     | 임곗값만 계산하고 결과 이미지는 생성하지 않음(dst는 None으로 반환)                        |
 
 <br>
 <br>

@@ -35,7 +35,7 @@ import numpy as np
 def mouse_event(event, x, y, flags, param):
     global radius
     
-    if event == cv2.EVENT_FLAG_LBUTTON:    
+    if event == cv2.EVENT_LBUTTONDOWN:    
         cv2.circle(param, (x, y), radius, (255, 0, 0), 2)
         cv2.imshow("draw", src)
 
@@ -98,7 +98,7 @@ cv2.waitKey()
 def mouse_event(event, x, y, flags, param):
     global radius
     
-    if event == cv2.EVENT_FLAG_LBUTTON:    
+    if event == cv2.EVENT_LBUTTONDOWN:    
         cv2.circle(param, (x, y), radius, (255, 0, 0), 2)
         cv2.imshow("draw", src)
 
@@ -128,9 +128,9 @@ def mouse_event(event, x, y, flags, param):
 
 만약, `event`가 **마우스 스크롤**을 조작했다면, 다시 하위 분기문(if)을 생성하여 나눕니다.
 
-`event`가 마우스 스크롤 이벤트일 때, `flag`는 마우스 스크롤의 방향을 나타냅니다.
+`event`가 마우스 스크롤 이벤트일 때, `flags`는 마우스 스크롤의 방향을 나타냅니다.
 
-`flag`가 양수라면 **스크롤 업**이며, 음수라면 **스크롤 다운**입니다.
+`flags`가 양수라면 **스크롤 업**이며, 음수라면 **스크롤 다운**입니다.
 
 마우스 스크롤 업 이벤트일 때는 **반지름(radius)**를 증가시키고, 낮을 때에는 반지름을 감소시킵니다.
 

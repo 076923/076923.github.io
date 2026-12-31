@@ -66,7 +66,7 @@ gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
 circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 100, param1 = 250, param2 = 10, minRadius = 80, maxRadius = 120)
 
 for i in circles[0]:
-    cv2.circle(dst, (i[0], i[1]), i[2], (255, 255, 255), 5)
+    cv2.circle(dst, (int(i[0]), int(i[1])), int(i[2]), (255, 255, 255), 5)
 
 cv2.imshow("dst", dst)
 cv2.waitKey(0)
@@ -86,7 +86,7 @@ gray = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
 
 {% endhighlight %}
 
-이미지에서 직선을 검출하기 위해서, 전처리 작업을 진행합니다.
+이미지에서 원을 검출하기 위해서, 전처리 작업을 진행합니다.
 
 `원본 이미지(src)`와 `결과 이미지(dst)`를 선언합니다.
 
@@ -102,7 +102,7 @@ circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 100, param1 = 250, param
 
 `cv2.HoughCircles(검출 이미지, 검출 방법, 해상도 비율, 최소 거리, 캐니 엣지 임곗값, 중심 임곗값, 최소 반지름, 최대 반지름)`를 이용하여 **원 검출을 진행합니다.**
 
-`검출 방법`은 항상 **2단계 허프 변환 방법(21HT, 그레이디언트)**만 사용합니다.
+`검출 방법`은 **2단계 허프 변환 방법(21HT, 그레이디언트)**인 `cv2.HOUGH_GRADIENT`와 이를 개선한 `cv2.HOUGH_GRADIENT_ALT`를 사용할 수 있습니다.
 
 `해상도 비율`은 원의 중심을 검출하는 데 사용되는 **누산 평면의 해상도**를 의미합니다.
 
@@ -122,12 +122,14 @@ circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 100, param1 = 250, param
 
 최소 반지름과 최대 반지름에 각각 0을 입력할 경우 반지름을 고려하지 않고 검출하며, 최대 반지름에 `음수`를 입력할 경우 검출된 원의 중심만 반환합니다.
 
+- Tip : `cv2.HOUGH_GRADIENT_ALT`에서 `중심 임곗값`은 원의 완전도를 의미하며, 1에 가까울수록 원에 가까운 형태만 검출합니다. 일반적으로 `0.9` 내외의 값을 사용하며, 최대 반지름에 음수를 입력해도 반지름을 계산합니다.
+
 <br>
 
 {% highlight Python %}
 
 for i in circles[0]:
-    cv2.circle(dst, (i[0], i[1]), i[2], (255, 255, 255), 5)
+    cv2.circle(dst, (int(i[0]), int(i[1])), int(i[2]), (255, 255, 255), 5)
 
 {% endhighlight %}
 
@@ -137,7 +139,7 @@ for i in circles[0]:
 
 반복문을 활용해 `circles` 배열에서 **중심점**과 **반지름**을 반환할 수 있습니다.
 
-검출된 정보는 소수점을 포함합니다. 원 그리기 함수는 소수점이 포함되어도 사용할 수 있으므로, 형변환을 진행하지 않습니다.
+검출된 정보는 소수점을 포함합니다. 원 그리기 함수는 정수형 좌표와 반지름만 사용할 수 있으므로, `int`로 형변환을 진행합니다.
 
 원 그리기 함수를 활용해 `(x, y, r)`의 원을 표시합니다.
 

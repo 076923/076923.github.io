@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Python OpenCV 강좌 : 제 41강 - 색상 맵"
-tagline: "Python OpenCV Remapping"
+tagline: "Python OpenCV Color Map"
 image: /assets/images/opencv.png
 tags: ['OpenCV']
 keywords: Python, Python OpenCV, OpenCV applyColorMap, OpenCV Lookup table
@@ -76,9 +76,9 @@ userColor_8UC3 = np.linspace(0, 255, num=256 * 3, endpoint=True, retstep=False, 
 
 `색상 맵(colormap)` 매개변수 대신에 `사용자 정의 색상 맵(userColor)`을 적용합니다.
 
-> [색상 맵 적용 함수 자세히 알아보기](https://076923.github.io/docs/applyColorMap)
+> [색상 맵 적용 함수 자세히 알아보기](https://docs.opencv.org/5.1.0/d3/d50/group__imgproc__colormap.html)
 
-> [색상 맵 플래그 자세히 알아보기](https://076923.github.io/docs/ColormapTypes)
+> [색상 맵 플래그 자세히 알아보기](https://docs.opencv.org/5.1.0/d3/d50/group__imgproc__colormap.html)
 
 <br>
 <br>

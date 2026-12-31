@@ -26,7 +26,7 @@ toc: true
 
 원근 변환은 3×3 행렬을 사용하며, **호모그래피(Homography)**로 모델링할 수 있는 변환을 의미합니다.
 
-- Tip : 아핀 변환은 정확하게는 3×3 행렬 형태를 갖습니다. 행렬의 세 번째 행이 **[0, 1, 1]** 값을 가져 OpenCV에서는 표현하지 않습니다. 
+- Tip : 아핀 변환은 정확하게는 3×3 행렬 형태를 갖습니다. 행렬의 세 번째 행이 **[0, 0, 1]** 값을 가져 OpenCV에서는 표현하지 않습니다. 
 
 <br>
 <br>
@@ -84,9 +84,9 @@ matrix = cv2.getPerspectiveTransform(srcPoint, dstPoint)
 
 {% endhighlight %}
 
-`원근 맵 행렬 생성 함수(cv2.GetPerspectiveTransform)`로 매핑 좌표에 대한 원근 맵 행렬을 생성할 수 있습니다.
+`원근 맵 행렬 생성 함수(cv2.getPerspectiveTransform)`로 매핑 좌표에 대한 원근 맵 행렬을 생성할 수 있습니다.
 
-`M = cv2.GetPerspectiveTransform(src, dst)`는 `변환 전 네 개의 픽셀 좌표(src)`과 `변환 후 네 개의 픽셀 좌표(dst)`을 기반으로 `원근 맵 행렬(M)`을 생성합니다.
+`M = cv2.getPerspectiveTransform(src, dst)`는 `변환 전 네 개의 픽셀 좌표(src)`과 `변환 후 네 개의 픽셀 좌표(dst)`을 기반으로 `원근 맵 행렬(M)`을 생성합니다.
 
 만약, 예제와 같은 데이터로 원근 맵 행렬을 생성한다면 다음과 같은 행렬이 생성됩니다.
 
@@ -94,9 +94,9 @@ matrix = cv2.getPerspectiveTransform(srcPoint, dstPoint)
 
 {% highlight Python %}
 
-[[-2.88000000e+01 -9.60000000e+00  1.05600000e+04]
- [-4.44089210e-15 -2.15400000e+01  4.30800000e+03]
- [-1.77809156e-17 -2.00000000e-02  1.00000000e+00]]
+[[-2.880e+01 -9.600e+00  1.056e+04]
+ [ 0.000e+00 -2.154e+01  4.308e+03]
+ [-0.000e+00 -2.000e-02  1.000e+00]]
 
 {% endhighlight %}
 

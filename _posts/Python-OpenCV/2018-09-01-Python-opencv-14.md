@@ -96,7 +96,7 @@ laplacian = cv2.Laplacian(gray, cv2.CV_8U, ksize=3)
 
 2차 미분 방식은 X 축과 Y 축을 따라 2차 미분한 합을 의미합니다.
 
-`dst = cv2.laplacian(src, ddepth, ksize, scale, delta, borderType)`은 `입력 이미지(src)`에 `출력 이미지 정밀도(ddepth)`를 설정하고 `커널 크기(ksize)`, `비율(scale)`, `오프셋(delta)`, `테두리 외삽법(borderType)`을 설정하여 `결과 이미지(dst)`를 반환합니다.
+`dst = cv2.Laplacian(src, ddepth, ksize, scale, delta, borderType)`은 `입력 이미지(src)`에 `출력 이미지 정밀도(ddepth)`를 설정하고 `커널 크기(ksize)`, `비율(scale)`, `오프셋(delta)`, `테두리 외삽법(borderType)`을 설정하여 `결과 이미지(dst)`를 반환합니다.
 
 `출력 이미지 정밀도`는 반환되는 결과 이미지의 정밀도를 설정합니다. 
 

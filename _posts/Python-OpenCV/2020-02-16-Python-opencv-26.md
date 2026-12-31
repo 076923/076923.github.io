@@ -16,7 +16,7 @@ toc: true
 
 <img data-src="{{ site.images }}/assets/posts/Python/OpenCV/lecture-26/1.webp" class="lazyload" width="100%" height="100%"/>
 
-`모폴로지 변환(Perspective Transformation)`은 영상이나 이미지를 **형태학적 관점에서 접근하는 기법**을 의미합니다.
+`모폴로지 변환(Morphological Transformation)`은 영상이나 이미지를 **형태학적 관점에서 접근하는 기법**을 의미합니다.
 
 모폴로지 변환은 주로 영상 내 **픽셀값 대체**에 사용됩니다. 이를 응용해서 `노이즈 제거`, `요소 결합 및 분리`, `강도 피크 검출` 등에 이용할 수 있습니다. 
 
@@ -100,9 +100,9 @@ kernel = cv2.getStructuringElement(cv2.MORPH_CROSS, (9, 9))
 
 `cv2.getStructuringElement()`를 활용해 `구조요소`를 생성합니다.
 
-`cv2.getStructuringElement(커널의 형태, 커널의 크기, 중심점)`로 `구조 요소`을 생성합니다.
+`cv2.getStructuringElement(커널의 형태, 커널의 크기, 고정점)`로 `구조 요소`을 생성합니다.
 
-`커널의 형태`는 `직사각형(Rect)`, `십자가(Cross)`, `타원(Ellipse)`이 있습니다.
+`커널의 형태`는 `직사각형(Rect)`, `십자가(Cross)`, `타원(Ellipse)`, `마름모(Diamond)`가 있습니다.
 
 `커널의 크기`는 구조 요소의 크기를 의미합니다. 이때, 커널의 크기가 너무 작다면 커널의 형태는 영향을 받지 않습니다.
 
@@ -147,7 +147,7 @@ Numpy 함수 중 `연결 함수(np.concatenate)`로 원본 이미지, 팽창 결
 
 - Tip : `axis=0`으로 사용할 경우, 세로 방향으로 연결됩니다.
 
-- Tip : OpenCV의 함수 중, `수평 연결 함수(cv2.hconcat)`와 수직 연결 함수(cv2.vconcat)`로도 이미지를 연결할 수 있습니다.
+- Tip : OpenCV의 함수 중, `수평 연결 함수(cv2.hconcat)`와 `수직 연결 함수(cv2.vconcat)`로도 이미지를 연결할 수 있습니다.
 
 <br>
 <br>

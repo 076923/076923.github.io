@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Python OpenCV 강좌 : 제 24강 - 블록 껍질"
+title: "Python OpenCV 강좌 : 제 24강 - 볼록 껍질"
 tagline: "Python OpenCV Convex Hull"
 image: /assets/images/opencv.png
 tags: ['OpenCV']
@@ -12,7 +12,7 @@ comments: true
 toc: true
 ---
 
-## 블록 껍질(Convex Hull)
+## 볼록 껍질(Convex Hull)
 
 <img data-src="{{ site.images }}/assets/posts/Python/OpenCV/lecture-24/1.webp" class="lazyload" width="100%" height="100%"/>
 
@@ -59,7 +59,7 @@ for i in contours:
 
 {% endhighlight %}
 
-`cv2.convexHull()`를 활용해 윤곽선에서 **블록 껍질**을 검출합니다.
+`cv2.convexHull()`를 활용해 윤곽선에서 **볼록 껍질**을 검출합니다.
 
 `cv2.convexHull(윤곽선, 방향)`을 의미합니다.
 
@@ -67,9 +67,9 @@ for i in contours:
 
 `방향`은 검출된 볼록 껍질의 볼록점들의 인덱스 순서를 의미합니다.
 
-**블록 껍질 함수**는 단일 형태에서만 검출이 가능합니다.
+**볼록 껍질 함수**는 단일 형태에서만 검출이 가능합니다.
 
-그러므로, 반복문을 활용해 단일 형태의 윤곽선 구조에서 블록 껍질을 검출합니다.
+그러므로, 반복문을 활용해 단일 형태의 윤곽선 구조에서 볼록 껍질을 검출합니다.
 
 - Tip : `윤곽선` 구조는 윤곽선 검출 함수의 반환값과 형태가 동일하다면, 임의의 배열에서도 검출이 가능합니다.
 
@@ -80,7 +80,7 @@ for i in contours:
 
 ## 추가 정보
 
-블록 껍질 검출은 `스크랜스키(Sklansky) 알고리즘`을 사용합니다.
+볼록 껍질 검출은 `스크랜스키(Sklansky) 알고리즘`을 사용합니다.
 
 경계 사각형의 **정점(Vertex)**을 검출합니다.
 

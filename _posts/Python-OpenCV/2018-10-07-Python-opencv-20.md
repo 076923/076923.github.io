@@ -46,11 +46,11 @@ while True:
     elif key == 26:
         print("캡쳐")
         cv2.imwrite("D:/" + str(now) + ".png", frame)
-    elif key == 24
+    elif key == 24:
         print("녹화 시작")
         record = True
         video = cv2.VideoWriter("D:/" + str(now) + ".avi", fourcc, 20.0, (frame.shape[1], frame.shape[0]))
-    elif key == 3
+    elif key == 3:
         print("녹화 중지")
         record = False
         video.release()
@@ -114,17 +114,17 @@ if key == 27:
 elif key == 26:
     print("캡쳐")
     cv2.imwrite("D:/" + str(now) + ".png", frame)
-elif key == 24
+elif key == 24:
     print("녹화 시작")
     record = True
     video = cv2.VideoWriter("D:/" + str(now) + ".avi", fourcc, 20.0, (frame.shape[1], frame.shape[0]))
-elif key == 3
+elif key == 3:
     print("녹화 중지")
     record = False
 
 {% endhighlight %}
 
-`if-elif``문을 이용하여 눌러진 키의 값을 판단합니다.
+`if-elif`문을 이용하여 눌러진 키의 값을 판단합니다.
 
 `27 = ESC`, `26 = Ctrl + Z`, `24 = Ctrl + X`, `3 = Ctrl + C`를 의미합니다.
 
@@ -156,7 +156,7 @@ if record == True:
 
 {% endhighlight %}
 
-`if`문을 이용하여 `record`가 `True`일때 `video`에 `프레임을 저장합니다.
+`if`문을 이용하여 `record`가 `True`일때 `video`에 프레임을 저장합니다.
 
 `video.write(저장할 프레임)`을 사용하여 프레임을 저장할 수 있습니다.
 

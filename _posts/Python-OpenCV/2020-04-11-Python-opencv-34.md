@@ -71,7 +71,7 @@ gray = np.linspace(0, 255, num=90000, endpoint=True, retstep=False, dtype=np.uin
 
 - `등간격 사용하기` : [Python Numpy 4강 바로가기][Python Numpy 4강]
 
-- Tip : `300×300×1` 크기이 이미지를 생성할 예정이므로, `num`은 90000을 갖습니다.
+- Tip : `300×300×1` 크기의 이미지를 생성할 예정이므로, `num`은 90000을 갖습니다.
 
 <br>
 

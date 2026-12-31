@@ -105,7 +105,7 @@ dst2 = cv2.pyrDown(src)
 
 {% endhighlight %}
 
-`이미지 축소 함수(cv2.pyrUp)`로 이미지를 2배 축소할 수 있습니다.
+`이미지 축소 함수(cv2.pyrDown)`로 이미지를 2배 축소할 수 있습니다.
 
 `dst = cv2.pyrDown(src, dstSize, borderType)`는 `입력 이미지(src)`, `출력 이미지 크기(dstSize)`, `테두리 외삽법(borderType)`으로 `출력 이미지(dst)`을 생성합니다.
 
@@ -142,7 +142,7 @@ $$ \left | dstSize.height × 2 - src.rows \right | \leq 2 $$
 
 `이미지 확대 함수`는 **BORDER_DEFAULT**의 `픽셀 외삽법`만 사용할 수 있습니다. 
 
-`이미지 축소 함수`는 **BORDER_CONSTANT**의 `픽셀 외삽법`을 제외한 나머지 플래그만 사용할 수 있습니다.
+`이미지 축소 함수`는 **BORDER_REPLICATE**, **BORDER_REFLECT**, **BORDER_WRAP**, **BORDER_REFLECT_101(BORDER_DEFAULT)**의 `픽셀 외삽법`만 사용할 수 있습니다. **BORDER_CONSTANT**, **BORDER_TRANSPARENT**, **BORDER_ISOLATED**는 사용할 수 없습니다.
 
 <br>
 <br>

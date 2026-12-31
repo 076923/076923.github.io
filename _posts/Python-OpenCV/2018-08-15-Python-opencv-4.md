@@ -82,7 +82,7 @@ if(capture.get(cv2.CAP_PROP_POS_FRAMES) == capture.get(cv2.CAP_PROP_FRAME_COUNT)
 
 현재 프레임의 수가 총 프레임 수가 같다면, 현재 재생되고 있는 프레임은 가장 마지막이 됩니다.
 
-마지막 프레임은 동영상이 종료되는 시점이 되므로, `비디오 속성 설정 메서드(capture.get)`로 **동영상의 현재 프레임을 초기화합니다.**
+마지막 프레임은 동영상이 종료되는 시점이 되므로, `비디오 속성 설정 메서드(capture.set)`로 **동영상의 현재 프레임을 초기화합니다.**
 
 - Tip : 또는, `동영상 파일 읽기 메서드(capture.open)`를 이용하여 다시 동영상 파일을 불러올 수도 있습니다.
 
@@ -120,7 +120,7 @@ if(capture.get(cv2.CAP_PROP_POS_FRAMES) == capture.get(cv2.CAP_PROP_FRAME_COUNT)
 | cv2.CAP_PROP_EXPOSURE | 이미지 노출 | 카메라만 해당 |
 | cv2.CAP_PROP_POS_MSEC | 프레임 재생 시간 | ms 반환 |
 | cv2.CAP_PROP_POS_FRAMES | 현재 프레임 | 프레임의 총 개수 미만 |
-| CAP_PROP_POS_AVI_RATIO | 비디오 파일 상대 위치 | 0 = 시작, 1 = 끝 |
+| cv2.CAP_PROP_POS_AVI_RATIO | 비디오 파일 상대 위치 | 0 = 시작, 1 = 끝 |
 
 <br>
 <br>
