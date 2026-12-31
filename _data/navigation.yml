@@ -457,6 +457,10 @@ Python-OpenCV:
         url: "/posts/Python-opencv-42/"
       - title: "제 43강 - K-최근접 이웃 알고리즘"
         url: "/posts/Python-opencv-43/"
+      - title: "제 44강 - 히스토그램 평활화"
+        url: "/posts/Python-opencv-44/"
+      - title: "제 45강 - 연결 요소 레이블링"
+        url: "/posts/Python-opencv-45/"
 
 Python-PyTorch:
   - title: "PyTorch 강좌 목록"
