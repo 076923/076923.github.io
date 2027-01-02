@@ -961,6 +961,10 @@ Theory-RecSys:
     children:
       - title: "대규모 언어 모델과 추천(LLM-based Recommendation)"
         url: "/posts/RecSys-11/"
+      - title: "랭킹 학습(Learning to Rank)"
+        url: "/posts/RecSys-12/"
+      - title: "재정렬과 다양성(Re-ranking & Diversity)"
+        url: "/posts/RecSys-13/"
 
 Exercise-C#:
   - title: "C# 예제 목록"
